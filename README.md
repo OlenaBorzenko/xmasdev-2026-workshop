@@ -27,8 +27,9 @@ is the only presentation file tracked in this repository.
 
 Pull requests run the build and test workflow. CodeQL runs as a separate
 security analysis. The repo contains issue templates, Copilot instructions, a
-read-only reviewer agent, and a regression-testing skill; GitHub rulesets still
-need to be enabled in the repository settings.
+read-only reviewer agent, and a regression-testing skill. The active `main`
+ruleset requires a pull request, one approval, resolved review threads, and
+both build/test and CodeQL checks; it also blocks force-pushes and deletion.
 
 Workshop issue seed text is in `docs/workshop/issues/`. The matching issue
 templates are available from GitHub's **New issue** page.

@@ -8,8 +8,9 @@ change yourself.
 
 - Install the .NET 10 SDK, Git, and VS Code with an approved Copilot account.
 - Clone the repository and run `dotnet restore` and `dotnet test`.
-- Sign in to the training GitHub repository. You need repository write access
-  for the issue/PR exercises, not organization-admin access.
+- Sign in to GitHub. Use a fork if you do not have write access to this public
+  repository; the instructor may approve fork PR Actions runs. Direct branch
+  pushes require instructor-granted Write access, not organization-admin access.
 - Pair up: one person drives, the other checks Copilot's claims and the diff.
 
 ## 1. Explore, don't edit yet
@@ -58,10 +59,11 @@ Push your branch and open a PR linked to the issue. Inspect the diff, the
 Build and test check, and the CodeQL result. Request human review. Keep the PR
 as a draft until its checks and review are ready.
 
-In repository settings, an instructor/admin can create a ruleset for `main`
-that requires pull requests, an approval, and the **Build and test** check.
-Rulesets are configured on GitHub; this repository does not enable them by
-itself. Never bypass a failing required check during the exercise.
+Inspect the active **Protect main for workshop** ruleset in repository settings.
+It requires a pull request, one approval, resolved review threads, and the
+**build-and-test** and **Analyze C#** checks; it blocks force-pushes and branch
+deletion. Rulesets are GitHub settings, not files that travel with a fork.
+Never bypass a failing required check during the exercise.
 
 ## 6. Optional hosted-agent and admin discussion
 
