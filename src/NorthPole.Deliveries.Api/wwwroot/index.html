@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#153f35">
+  <meta name="description" content="Santa's dispatch desk. Explore the North Pole delivery API and bring a little evidence to the magic.">
+  <title>North Pole Dispatch | Santa's Workshop</title>
+  <link rel="icon" href="/sleigh.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to dispatch desk</a>
+  <div class="workspace">
+    <aside class="sidebar" aria-label="Workshop navigation">
+      <a class="brand" href="/" aria-label="North Pole Dispatch home">
+        <span class="brand-mark" aria-hidden="true">N<span>✦</span>P</span>
+        <span>North Pole<span class="brand-subtitle">DELIVERY OPERATIONS</span></span>
+      </a>
+      <p class="nav-label">YOUR WORKBENCH</p>
+      <nav>
+        <a class="nav-link" href="#dispatch"><span aria-hidden="true">◇</span> Dispatch desk</a>
+        <a class="nav-link" href="#scenarios"><span aria-hidden="true">✓</span> Scenario checks</a>
+        <a class="nav-link" href="#field-guide"><span aria-hidden="true">≡</span> Field guide</a>
+      </nav>
+      <div class="sidebar-note">
+        <span class="tiny-star" aria-hidden="true">✦</span>
+        <p>Magic is lovely.<br><strong>Evidence delivers.</strong></p>
+        <span>A GitHub &amp; Copilot workshop</span>
+      </div>
+      <a class="playbook-link" href="https://github.com/OlenaBorzenko/xmasdev-2026-workshop/blob/main/docs/workshop-playbook.md">Open workshop playbook <span aria-hidden="true">↗</span></a>
+      <div class="sidebar-footer"><span class="status-dot"></span> TRAINING ENVIRONMENT</div>
+    </aside>
+
+    <main id="main">
+      <noscript><p class="workshop-callout">Enable JavaScript to calculate dispatches and run the dashboard's API checks.</p></noscript>
+      <header class="topbar">
+        <span>Santa's workshop <span class="breadcrumb">/</span> Dispatch desk</span>
+        <div class="connection">
+          <span id="api-status" role="status">Connecting to API…</span>
+          <button id="refresh-status" class="icon-button" type="button" aria-label="Refresh API status">↻</button>
+        </div>
+      </header>
+
+      <section class="hero" aria-labelledby="page-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span aria-hidden="true">✦</span> CHRISTMAS EVE, ENGINEERED</p>
+          <h1 id="page-title">A little magic.<br>A reliable delivery.</h1>
+          <p>Welcome to the dispatch desk. Plan a sleigh run, check the score, and make sure every gift gets a good start.</p>
+          <span class="hero-tag">NORTH POLE · WORKSHOP EDITION</span>
+        </div>
+        <div class="hero-scene">
+          <svg viewBox="0 0 520 285" role="img" aria-labelledby="scene-title">
+            <title id="scene-title">A sleigh route over a snowy North Pole village</title>
+            <defs>
+              <pattern id="snow" width="70" height="65" patternUnits="userSpaceOnUse">
+                <circle cx="12" cy="12" r="1.7" fill="#fff" opacity=".55"/>
+                <circle cx="50" cy="45" r="1" fill="#fff" opacity=".45"/>
+              </pattern>
+            </defs>
+            <rect width="520" height="285" fill="url(#snow)"/>
+            <circle cx="402" cy="58" r="29" fill="#f3d9a1"/>
+            <path d="M0 225 90 112 155 192 245 75 372 228 447 149 520 230V285H0Z" fill="#447264"/>
+            <path d="m66 142 24-30 27 33-27-9ZM214 112l31-37 34 41-34-12Z" fill="#d9e7da"/>
+            <path d="M0 240Q120 198 235 241T520 225V285H0Z" fill="#aecab5"/>
+            <path d="M0 264Q130 225 265 260T520 249V285H0Z" fill="#e9eee2"/>
+            <path d="M111 206Q116 111 247 150T413 112" fill="none" stroke="#f2d394" stroke-width="2" stroke-dasharray="5 7"/>
+            <circle cx="111" cy="206" r="5" fill="#f2d394"/>
+            <circle cx="413" cy="112" r="5" fill="#f2d394"/>
+            <g fill="#174c3e">
+              <path d="m53 174-27 53h54ZM55 195l-33 47h66Z"/>
+              <path d="m457 172-26 52h52ZM457 191l-34 51h68Z"/>
+              <path d="m320 208-20 36h40Z"/>
+            </g>
+            <g stroke="#654e35" stroke-width="4">
+              <path d="M55 240v14M457 239v16M320 242v13"/>
+            </g>
+            <path d="M155 214h61v39h-61Z" fill="#aa443d"/>
+            <path d="m145 217 40-35 42 35Z" fill="#faf7ec"/>
+            <path d="M197 188v-19h9v26" fill="#aa443d"/>
+            <path d="M166 229h11v12h-11ZM192 229h11v12h-11Z" fill="#f6d799"/>
+            <path d="M365 226h40v29h-40Z" fill="#bf8d58"/>
+            <path d="m357 229 28-25 28 25Z" fill="#faf7ec"/>
+            <path d="M379 236h11v12h-11Z" fill="#f6d799"/>
+            <g transform="translate(323 72) rotate(-12)">
+              <path d="M0 15h39V-1h9v29H7Z" fill="#c45245"/>
+              <path d="M-3 36h50q12 0 12-10M9 29v7M40 27v9" fill="none" stroke="#f2d394" stroke-width="4" stroke-linecap="round"/>
+              <path d="M9 14V2h13v12" fill="#eedaa5"/>
+              <path d="M15 2v12M9 8h13" stroke="#b84237" stroke-width="2"/>
+            </g>
+            <path d="m287 35 2 6 6 2-6 2-2 6-2-6-6-2 6-2ZM74 61l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z" fill="#f2d394"/>
+          </svg>
+          <span class="scene-caption">ILLUSTRATIVE ROUTE · NOT LIVE TRACKING</span>
+        </div>
+      </section>
+
+      <div class="section-heading">
+        <div><p class="eyebrow muted">MAKE YOUR NEXT MOVE</p><h2 id="dispatch">The dispatch desk</h2></div>
+        <span class="section-note">Real API. Fictional deliveries.</span>
+      </div>
+
+      <div class="desk-grid">
+        <section class="card composer" aria-labelledby="composer-title">
+          <div class="card-heading"><h3 id="composer-title">Plan a sleigh run</h3><span class="pill">POST /api/dispatch/score</span></div>
+          <p class="card-intro">Each token is an action, a gift count, and a snow grade.</p>
+          <form id="dispatch-form" novalidate>
+            <label for="dispatch-input">Dispatch string</label>
+            <div class="input-wrap"><input id="dispatch-input" name="dispatch" value="L4B-R3A-H2C-T2E-S1D" aria-describedby="input-help" spellcheck="false" autocomplete="off"></div>
+            <p class="input-help" id="input-help">Separate tokens with ASCII hyphens. Try <code>L12A</code> for a simple run.</p>
+            <div class="token-preview" id="token-preview" aria-label="Dispatch token preview"></div>
+            <button type="submit" class="button button-primary" id="score-button">Calculate dispatch <span aria-hidden="true">↗</span></button>
+          </form>
+          <div class="api-caption"><span class="status-dot"></span> Scores come from the API, never from the browser.</div>
+        </section>
+
+        <section class="card result-card" aria-labelledby="result-title">
+          <p class="eyebrow muted">THE NORTH POLE SCORECARD</p>
+          <h3 id="result-title">Ready when you are</h3>
+          <div class="result-value" id="result-value">—</div>
+          <p class="result-unit" id="result-unit">dispatch points</p>
+          <div id="result-message" class="result-message" role="status" aria-live="polite">Submit a run to see its score and API response.</div>
+          <details class="response-details" id="response-details" hidden>
+            <summary>Inspect API response <span id="response-status"></span></summary>
+            <pre id="response-json"></pre>
+          </details>
+        </section>
+      </div>
+
+      <section class="card scenario-card" aria-labelledby="scenarios">
+        <div class="card-heading"><div><p class="eyebrow muted">SANTA'S ACCEPTANCE CHECKS</p><h2 id="scenarios">Put the magic to the test</h2></div><button id="run-checks" type="button" class="button button-secondary">Run all checks <span aria-hidden="true">→</span></button></div>
+        <p class="card-intro">These expectations come from the workshop issue. Load an example, or ask the API to check them all.</p>
+        <div id="scenario-list" class="scenario-list"></div>
+        <p id="checks-summary" class="checks-summary" role="status" aria-live="polite">Not run yet. A mismatch is a useful clue, not a reason to change the expected score.</p>
+        <div class="workshop-callout"><span aria-hidden="true">✦</span><p><strong>A small feature, a visible difference.</strong> The starter doesn't apply order bonuses yet. Complete the scoring issue and watch the first check turn green. Browser checks complement the xUnit tests; they don't replace them.</p></div>
+      </section>
+
+      <section class="field-guide" aria-labelledby="field-guide">
+        <div class="section-heading"><div><p class="eyebrow muted">KEEP THIS HANDY</p><h2 id="field-guide">The elf's field guide</h2></div><span class="section-note">A tiny language for a big night.</span></div>
+        <div class="guide-grid">
+          <article class="card"><span class="guide-number">01 / ACTIONS</span><h3>Give every token a job.</h3><dl class="action-list"><div><dt>L</dt><dd>Load gifts</dd></div><div><dt>H</dt><dd>Hand off a parcel</dd></div><div><dt>R</dt><dd>Route the sleigh</dd></div><div><dt>T</dt><dd>Take off</dd></div><div><dt>S</dt><dd>Stop at a chimney</dd></div></dl></article>
+          <article class="card"><span class="guide-number">02 / GRADES</span><h3>A little snow science.</h3><p>Base score = positive count × grade factor.</p><div class="grade-list"><span>A<b>1.0</b></span><span>B<b>1.2</b></span><span>C<b>1.4</b></span><span>D<b>1.6</b></span><span>E<b>1.8</b></span></div><p class="guide-footnote">For example, <code>L4B</code> earns 4 × 1.2 = 4.8 points.</p></article>
+          <article class="card"><span class="guide-number">03 / YOUR WORKSHOP MISSION</span><h3>It's all in the order.</h3><p><code>L → R</code> doubles that route.<br><code>T → S</code> triples that stop.</p><p>Only the immediately previous token counts. Reject the entire string if any token is invalid.</p><a class="text-link" href="https://github.com/OlenaBorzenko/xmasdev-2026-workshop/issues/1">Read the scoring issue <span aria-hidden="true">↗</span></a></article>
+        </div>
+      </section>
+      <footer class="page-footer"><span>Made at the North Pole. Verified by engineers.</span><span>No real parcels, accounts, or delivery estimates.</span></footer>
+    </main>
+  </div>
+</body>
+</html>

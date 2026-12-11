@@ -3,6 +3,9 @@ using NorthPole.Deliveries.Api;
 var builder = WebApplication.CreateBuilder(args);
 var app = builder.Build();
 
+app.UseDefaultFiles();
+app.UseStaticFiles();
+
 app.MapGet("/health", () => Results.Ok(new { status = "ok" }));
 
 app.MapPost("/api/dispatch/score", (ScoreDispatchRequest request) =>
