@@ -1,0 +1,25 @@
+@NorthPole.Deliveries.Api_HostAddress = http://localhost:5245
+
+### Health
+GET {{NorthPole.Deliveries.Api_HostAddress}}/health
+Accept: application/json
+
+###
+
+### Score a dispatch
+POST {{NorthPole.Deliveries.Api_HostAddress}}/api/dispatch/score
+Content-Type: application/json
+
+{
+  "dispatch": "L4B"
+}
+
+###
+
+### Invalid dispatch (expected 400)
+POST {{NorthPole.Deliveries.Api_HostAddress}}/api/dispatch/score
+Content-Type: application/json
+
+{
+  "dispatch": "L1Agarbage"
+}

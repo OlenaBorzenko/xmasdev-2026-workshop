@@ -1,0 +1,29 @@
+# .NET build outputs
+**/bin/
+**/obj/
+**/TestResults/
+.vs/
+*.user
+*.suo
+
+# Local environment files
+.DS_Store
+.env
+.env.*
+!.env.example
+
+# Presentation source and editable files; keep the attendee PDF.
+*.pptx
+*.ppt
+*.key
+*.odp
+*.pdf
+!/Santas Engineering Workshop.pdf
+/workshop.md
+/build.ps1
+/assets/
+/course-files/
+/materials/
+/starter/
+~$*.pptx
+/presentation-previews/
