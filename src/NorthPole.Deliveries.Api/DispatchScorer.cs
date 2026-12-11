@@ -13,6 +13,8 @@ public static class DispatchScorer
             return false;
         }
 
+        char? previousAction = null;
+
         foreach (var token in dispatch.Split('-', StringSplitOptions.None))
         {
             if (token.Length < 3)
@@ -40,7 +42,18 @@ public static class DispatchScorer
                 return false;
             }
 
-            score += count * factor;
+            var tokenScore = count * factor;
+            if (action == 'R' && previousAction == 'L')
+            {
+                tokenScore *= 2m;
+            }
+            else if (action == 'S' && previousAction == 'T')
+            {
+                tokenScore *= 3m;
+            }
+
+            score += tokenScore;
+            previousAction = action;
         }
 
         return true;
