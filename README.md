@@ -14,14 +14,24 @@ dotnet test
 dotnet run --project src/NorthPole.Deliveries.Api
 ```
 
-The API listens on the URL printed by `dotnet run`.
+Open the URL printed by `dotnet run` (normally `http://localhost:5245`) to use
+the Christmas dispatch dashboard. The same .NET process serves both the UI and
+API; there is no Node.js setup, database, or external service to configure.
+
+Load a sample dispatch, calculate its score, inspect the JSON response, or run
+all four acceptance examples. The starter shows **3 of 4 passing**: the Christmas
+Eve route returns **15.8** rather than **22.0** until attendees implement the
+order bonuses. This is intentional; the existing xUnit suite remains green.
+The village illustration is decorative, not a live delivery map.
 
 ## Workshop
 
 Follow the concise [attendee playbook](docs/workshop-playbook.md). It covers the
 Copilot exercises, issue workflow, tests, pull request review, and the optional
 administration discussion. The supplied [presentation PDF](Santas%20Engineering%20Workshop.pdf)
-is the only presentation file tracked in this repository.
+is the only presentation file tracked in this repository. It predates this
+project and still references the external Bootcamp application; follow the
+playbook's project-specific steps and slide substitutions instead.
 
 ## Repository checks
 
