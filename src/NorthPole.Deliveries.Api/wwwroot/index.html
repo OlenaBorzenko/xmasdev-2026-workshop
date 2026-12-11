@@ -127,6 +127,13 @@
         </section>
       </div>
 
+      <section class="card history-card" aria-labelledby="history-title">
+        <div class="card-heading"><div><p class="eyebrow muted">YOUR DISPATCHES</p><h2 id="history-title">Recent runs</h2></div><button id="clear-history" type="button" class="button button-secondary">Clear history</button></div>
+        <p id="history-empty" class="card-intro">No runs saved yet. Calculate a dispatch to get started.</p>
+        <ul id="history-list" class="history-list"></ul>
+        <p id="history-storage-status" class="checks-summary" role="status" hidden></p>
+      </section>
+
       <section class="card scenario-card" aria-labelledby="scenarios">
         <div class="card-heading"><div><p class="eyebrow muted">SANTA'S ACCEPTANCE CHECKS</p><h2 id="scenarios">Put the magic to the test</h2></div><button id="run-checks" type="button" class="button button-secondary">Run all checks <span aria-hidden="true">→</span></button></div>
         <p class="card-intro">These expectations come from the workshop issue. Load an example, or ask the API to check them all.</p>

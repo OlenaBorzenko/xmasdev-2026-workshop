@@ -23,8 +23,93 @@ const responseStatus = document.querySelector("#response-status");
 const summary = document.querySelector("#checks-summary");
 const status = document.querySelector("#api-status");
 const refreshButton = document.querySelector("#refresh-status");
+const historyList = document.querySelector("#history-list");
+const historyEmpty = document.querySelector("#history-empty");
+const historyStorageStatus = document.querySelector("#history-storage-status");
+const clearHistoryButton = document.querySelector("#clear-history");
 const scenarioRows = [];
 const formatScore = (score) => score.toLocaleString("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const historyKey = "north-pole-dispatch-history";
+
+function storageUnavailable() {
+  historyStorageStatus.textContent = "History storage is unavailable. Changes may not persist after reload.";
+  historyStorageStatus.hidden = false;
+}
+
+function validHistoryEntry(entry) {
+  return entry && typeof entry === "object"
+    && typeof entry.dispatch === "string"
+    && entry.dispatch.split("-").every(token => {
+      const match = /^([LHRTS])([0-9]+)([A-E])$/.exec(token);
+      return match && match[0] === token && Number(match[2]) > 0 && Number(match[2]) <= 2147483647;
+    })
+    && typeof entry.score === "number" && Number.isFinite(entry.score) && entry.score > 0
+    && typeof entry.timestamp === "string" && Number.isFinite(Date.parse(entry.timestamp));
+}
+
+function loadHistory() {
+  let saved;
+  try {
+    saved = localStorage.getItem(historyKey);
+  } catch {
+    storageUnavailable();
+    return [];
+  }
+  try {
+    const entries = JSON.parse(saved);
+    return Array.isArray(entries) ? entries.filter(validHistoryEntry) : [];
+  } catch {
+    return [];
+  }
+}
+
+let history = loadHistory();
+
+function renderHistory() {
+  historyList.replaceChildren();
+  historyEmpty.hidden = history.length > 0;
+  const highest = history.reduce((max, entry) => Math.max(max, entry.score), -Infinity);
+  for (const entry of history) {
+    const row = document.createElement("li");
+    row.className = "history-row";
+    const dispatch = document.createElement("code");
+    dispatch.textContent = entry.dispatch;
+    const score = document.createElement("span");
+    score.className = "history-score";
+    score.textContent = `${formatScore(entry.score)} points`;
+    if (entry.score === highest) {
+      row.classList.add("history-row-highest");
+      score.textContent += " · Highest score";
+    }
+    const timestamp = document.createElement("time");
+    timestamp.dateTime = entry.timestamp;
+    timestamp.textContent = new Date(entry.timestamp).toLocaleString();
+    row.append(dispatch, score, timestamp);
+    historyList.append(row);
+  }
+}
+
+function addHistory(result) {
+  history.unshift({ dispatch: result.body.dispatch, score: result.body.score, timestamp: new Date().toISOString() });
+  try {
+    localStorage.setItem(historyKey, JSON.stringify(history));
+    historyStorageStatus.hidden = true;
+  } catch {
+    storageUnavailable();
+  }
+  renderHistory();
+}
+
+clearHistoryButton.addEventListener("click", () => {
+  history = [];
+  try {
+    localStorage.removeItem(historyKey);
+    historyStorageStatus.hidden = true;
+  } catch {
+    storageUnavailable();
+  }
+  renderHistory();
+});
 
 function renderPreview() {
   preview.replaceChildren();
@@ -115,7 +200,9 @@ form.addEventListener("submit", async (event) => {
   resultMessage.textContent = "Waiting for the score endpoint.";
   responseDetails.hidden = true;
   try {
-    showResponse(await requestScore(input.value));
+    const result = await requestScore(input.value);
+    showResponse(result);
+    if (!result.rejected) addHistory(result);
   } catch (error) {
     showError(error);
   } finally {
@@ -224,5 +311,6 @@ async function checkHealth() {
 
 input.addEventListener("input", renderPreview);
 refreshButton.addEventListener("click", checkHealth);
+renderHistory();
 renderPreview();
 checkHealth();

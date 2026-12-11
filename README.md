@@ -24,6 +24,21 @@ Eve route returns **15.8** rather than **22.0** until attendees implement the
 order bonuses. This is intentional; the existing xUnit suite remains green.
 The village illustration is decorative, not a live delivery map.
 
+### Verify dispatch history
+
+With the dashboard open:
+
+1. Calculate `L1A`, then `L12A` twice. All three runs appear with timestamps;
+   both `L12A` runs are marked as the highest score.
+2. Reload the page and confirm the runs and highlights remain. Calculate
+   `L1Agarbage` and confirm the rejected run is not added.
+3. Run the acceptance checks and confirm they do not add runs. Select **Clear
+   history**, confirm the empty message appears, and reload to check it remains.
+4. In the browser console, set `localStorage.setItem("north-pole-dispatch-history", "{")`
+   and reload. The dashboard should remain usable with an empty history.
+   If browser storage is blocked, calculations should still work and the history
+   panel should warn that changes may not persist.
+
 ## Workshop
 
 Follow the concise [attendee playbook](docs/workshop-playbook.md). It covers the
