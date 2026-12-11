@@ -9,6 +9,13 @@ public class DispatchScorerTests
     [InlineData("L4B", "4.8")]
     [InlineData("R3A-L4B", "7.8")]
     [InlineData("L12A", "12.0")]
+    [InlineData("L4B-R3A-H2C-T2E-S1D", "22.0")]
+    [InlineData("L1A-R1A", "3.0")]
+    [InlineData("L1A-R1A-R1A", "4.0")]
+    [InlineData("L1A-H1A-R1A", "3.0")]
+    [InlineData("T2A-S1D", "6.8")]
+    [InlineData("T2A-S1D-S1D", "8.4")]
+    [InlineData("T2A-H1A-S1D", "4.6")]
     public void ScoresValidTokens(string dispatch, string expectedScore)
     {
         var parsed = DispatchScorer.TryScore(dispatch, out var score);
